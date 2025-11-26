@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "generatedBy": "GPT",
+    "generatedAt": "2025-11-26T01:40:00Z",
+    "notes": ""
+  },
+  "controllerName": "Enermy_00_1",
+  "savePath": "Assets/Ani/Enermy_00_1.controller",
+  "parameters": [
+    {
+      "name": "PlayerDetected",
+      "type": "Trigger",
+      "defaultFloat": 0.0,
+      "defaultInt": 0,
+      "defaultBool": false
+    },
+    {
+      "name": "ReturnComplete",
+      "type": "Trigger",
+      "defaultFloat": 0.0,
+      "defaultInt": 0,
+      "defaultBool": false
+    },
+    {
+      "name": "StartReturn",
+      "type": "Trigger",
+      "defaultFloat": 0.0,
+      "defaultInt": 0,
+      "defaultBool": false
+    }
+  ],
+  "layers": [
+    {
+      "name": "Base Layer",
+      "defaultWeight": 1.0,
+      "states": [
+        {
+          "name": "Idle",
+          "speed": 1.0,
+          "tag": "",
+          "writeDefaultValues": true,
+          "mirror": false,
+          "useCustomPosition": true,
+          "posX": 0.0,
+          "posY": 0.0,
+          "motion": {
+            "type": "Clip",
+            "ref": {
+              "guid": "",
+              "path": ""
+            },
+            "blendTree": null
+          }
+        },
+        {
+          "name": "Idle_Spawn",
+          "speed": 1.0,
+          "tag": "",
+          "writeDefaultValues": true,
+          "mirror": false,
+          "useCustomPosition": true,
+          "posX": 0.0,
+          "posY": 0.0,
+          "motion": {
+            "type": "Clip",
+            "ref": {
+              "guid": "",
+              "path": ""
+            },
+            "blendTree": null
+          }
+        },
+        {
+          "name": "Run",
+          "speed": 1.0,
+          "tag": "",
+          "writeDefaultValues": true,
+          "mirror": false,
+          "useCustomPosition": true,
+          "posX": 0.0,
+          "posY": 0.0,
+          "motion": {
+            "type": "Clip",
+            "ref": {
+              "guid": "",
+              "path": ""
+            },
+            "blendTree": null
+          }
+        },
+        {
+          "name": "Walk",
+          "speed": 1.0,
+          "tag": "",
+          "writeDefaultValues": true,
+          "mirror": false,
+          "useCustomPosition": true,
+          "posX": 0.0,
+          "posY": 0.0,
+          "motion": {
+            "type": "Clip",
+            "ref": {
+              "guid": "",
+              "path": ""
+            },
+            "blendTree": null
+          }
+        }
+      ],
+      "entryTransitions": [
+        {
+          "from": "",
+          "to": "Idle_Spawn",
+          "hasExitTime": false,
+          "fixedDuration": true,
+          "duration": 0.0,
+          "exitTime": 0.0,
+          "offset": 0.0,
+          "conditions": []
+        }
+      ],
+      "anyStateTransitions": [
+        {
+          "from": "AnyState",
+          "to": "Run",
+          "hasExitTime": false,
+          "fixedDuration": true,
+          "duration": 0.0,
+          "exitTime": 0.0,
+          "offset": 0.0,
+          "conditions": [
+            {
+              "parameter": "PlayerDetected",
+              "mode": "If",
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "from": "AnyState",
+          "to": "Run",
+          "hasExitTime": false,
+          "fixedDuration": true,
+          "duration": 0.0,
+          "exitTime": 0.0,
+          "offset": 0.0,
+          "conditions": [
+            {
+              "parameter": "StartReturn",
+              "mode": "If",
+              "threshold": 0.0
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "from": "Idle",
+          "to": "Walk",
+          "hasExitTime": true,
+          "fixedDuration": true,
+          "duration": 0.0,
+          "exitTime": 7.0,
+          "offset": 0.0,
+          "conditions": []
+        },
+        {
+          "from": "Idle_Spawn",
+          "to": "Walk",
+          "hasExitTime": true,
+          "fixedDuration": true,
+          "duration": 0.0,
+          "exitTime": 3.0,
+          "offset": 0.0,
+          "conditions": []
+        },
+        {
+          "from": "Run",
+          "to": "Idle",
+          "hasExitTime": false,
+          "fixedDuration": true,
+          "duration": 0.0,
+          "exitTime": 0.0,
+          "offset": 0.0,
+          "conditions": [
+            {
+              "parameter": "ReturnComplete",
+              "mode": "If",
+              "threshold": 0.0
+            }
+          ]
+        },
+        {
+          "from": "Walk",
+          "to": "Idle",
+          "hasExitTime": true,
+          "fixedDuration": true,
+          "duration": 0.0,
+          "exitTime": 7.0,
+          "offset": 0.0,
+          "conditions": []
+        }
+      ],
+      "autoLayout": {
+        "enabled": true,
+        "originX": 0.0,
+        "originY": 0.0,
+        "xStep": 240.0,
+        "yStep": 140.0,
+        "columns": 3,
+        "groupBy": "none",
+        "placeHubs": true
+      }
+    }
+  ],
+  "extensions": {}
+}
